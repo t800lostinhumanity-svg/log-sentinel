@@ -1,0 +1,110 @@
+{
+  "stats": {
+    "firewall_events": 585,
+    "blocked": 185,
+    "auth_events": 60,
+    "ssh_failures": 54,
+    "ssh_success": 6,
+    "top_blocked_ports": [
+      [
+        22,
+        22
+      ],
+      [
+        445,
+        19
+      ],
+      [
+        3389,
+        13
+      ],
+      [
+        23,
+        9
+      ],
+      [
+        9762,
+        1
+      ]
+    ],
+    "period": [
+      "2026-11-26T09:00:18",
+      "2026-11-26T11:59:55"
+    ]
+  },
+  "findings": [
+    {
+      "kind": "ssh_bruteforce_success",
+      "severity": "critical",
+      "source": "192.0.2.77",
+      "summary": "14 échecs SSH puis connexion RÉUSSIE au compte « backup » sur srv-backup",
+      "evidence": {
+        "failed_attempts": 14,
+        "users_tried": [
+          "backup"
+        ],
+        "accepted_user": "backup",
+        "accepted_at": "2026-11-26T11:07:38",
+        "host": "srv-backup"
+      },
+      "recommendation": "Considérer le compte comme compromis : couper la session, changer le mot de passe, vérifier les connexions et les modifications récentes, isoler la machine si besoin."
+    },
+    {
+      "kind": "ssh_bruteforce",
+      "severity": "high",
+      "source": "198.51.100.23",
+      "summary": "40 échecs SSH (pic de 40 en 10 min), 7 comptes essayés",
+      "evidence": {
+        "failed_attempts": 40,
+        "peak_in_window": 40,
+        "users_tried": [
+          "admin",
+          "git",
+          "oracle",
+          "pi",
+          "postgres",
+          "test",
+          "ubuntu"
+        ],
+        "last_attempt": "2026-11-26T10:14:33"
+      },
+      "recommendation": "Désactiver l'authentification SSH par mot de passe (clés uniquement), activer fail2ban et ne pas exposer SSH sur Internet."
+    },
+    {
+      "kind": "port_scan",
+      "severity": "high",
+      "source": "203.0.113.45",
+      "summary": "125 ports différents sondés en moins de 5 min",
+      "evidence": {
+        "ports_sample": [
+          22,
+          50,
+          57,
+          80,
+          257,
+          357,
+          373,
+          443,
+          445,
+          520,
+          528,
+          551,
+          725,
+          743,
+          798,
+          912,
+          925,
+          946,
+          988,
+          1012
+        ],
+        "targets": [
+          "203.0.113.10"
+        ],
+        "first_seen": "2026-11-26T09:37:00",
+        "last_seen": "2026-11-26T09:39:04"
+      },
+      "recommendation": "Vérifier qu'aucun port sondé n'est ouvert vers l'extérieur ; bloquer la source sur le WAN (alias pfBlockerNG ou règle dédiée)."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "kind": "ssh_bruteforce_success",
+    "severity": "critical",
+    "source": "IP-EXT-1",
+    "summary": "14 échecs SSH puis connexion RÉUSSIE au compte « USER-1 » sur HOST-1",
+    "evidence": {
+      "failed_attempts": 14,
+      "users_tried": [
+        "USER-1"
+      ],
+      "accepted_user": "USER-1",
+      "accepted_at": "2026-11-26T11:07:38",
+      "host": "HOST-1"
+    }
+  },
+  {
+    "kind": "ssh_bruteforce",
+    "severity": "high",
+    "source": "IP-EXT-2",
+    "summary": "40 échecs SSH (pic de 40 en 10 min), 7 comptes essayés",
+    "evidence": {
+      "failed_attempts": 40,
+      "peak_in_window": 40,
+      "users_tried": [
+        "USER-2",
+        "USER-3",
+        "USER-4",
+        "USER-5",
+        "USER-6",
+        "USER-7",
+        "USER-8"
+      ],
+      "last_attempt": "2026-11-26T10:14:33"
+    }
+  },
+  {
+    "kind": "port_scan",
+    "severity": "high",
+    "source": "IP-EXT-4",
+    "summary": "125 ports différents sondés en moins de 5 min",
+    "evidence": {
+      "ports_sample": [
+        22,
+        50,
+        57,
+        80,
+        257,
+        357,
+        373,
+        443,
+        445,
+        520,
+        528,
+        551,
+        725,
+        743,
+        798,
+        912,
+        925,
+        946,
+        988,
+        1012
+      ],
+      "targets": [
+        "IP-EXT-3"
+      ],
+      "first_seen": "2026-11-26T09:37:00",
+      "last_seen": "2026-11-26T09:39:04"
+    }
+  }
+]
