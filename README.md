@@ -1,5 +1,7 @@
 # 🛡️ Log Sentinel
 
+[![tests](https://github.com/t800lostinhumanity-svg/log-sentinel/actions/workflows/tests.yml/badge.svg)](https://github.com/t800lostinhumanity-svg/log-sentinel/actions/workflows/tests.yml) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 **Detect attacks in pfSense and SSH logs, then let AI write the incident report, without sending a single real IP address.**
 
 Part of my homelab ([homelab-proxmox](https://github.com/t800lostinhumanity-svg/homelab-proxmox)): pfSense forwards its firewall logs and the Linux servers their SSH logs to a Debian box, where Log Sentinel runs every hour.
